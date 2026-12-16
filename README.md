@@ -1,38 +1,38 @@
 # FinanceTracker
 
-A finacial tracker app with budget limitation in each categories, record of transaction.
+A finacial tracker app with budget limitation in each category, record of transaction.
 
 ## 1. Background & Purpose (Why I Built It)
-*   **The Problem:** Financially stable is one of problems for international students. There are several finacial record app in the market. However, I could not find the app which can set a budget for each category.
-*   **The Approach:** Creating category first, such as "Grocery", "Clothes', or "Rent". Then, setting a budget for each categories. Thereafter, user can record their income and outcome in each category. After all, the app will return the weekly report.
-*   **Target User:** Who want to track finance record.
+*   **The Problem:** Financially stable is one of problems for international students. There are several finacial record app in the market. However, I could not find the app which can set a budget for each category. 
+*   **The Approach:** Creating category first, such as "Grocery", "Clothes', or "Rent". Then, setting a budget for each category. Thereafter, user can record their income and expense in each category. After all, the app will return the weekly report.
+*   **Target User:** People who want to spend moeny effectively.
 
 ## 2. Core Features (What It Does)
-*   [ ] **Core Feature A:** Creatig category and set weekly budget for each category.
-*   [ ] **Core Feature B:** Recording income and outcome.
-*   [ ] **Key Selling Point C (Differentiation):** Setting weekly budget for each category and output weekly report.
+*   [ ] **Budget for categories:** Creating category and set weekly budget for each category.
+*   [ ] **Recordig:** Recording income and expense.
+*   [ ] **Weekly report:** Setting weekly budget for each category and output weekly report.
 
 ## 3. Tech Stack & Rationale (Why These Technologies?)
 
 
 *   **Language:** C#
-*   **UI Framework:** ASP.NET
-*   **Database:** SQLite3 (Chosen for zero-configuration, local-first data storage running natively on macOS)
-*   **Key Libraries:** ???
+*   **UI Framework:** ASP.NET Core Web API (.NET 10 LTS). It includes the ORM, authentication and an admin site, so I can focus on the business logic.
+*   **Database:** PostgreSQL. It is closer to production than SQLite, and the same database runs locally and in CI.
+*   **Key Libraries:** EF core, Npgsql, xUnit
 
 ## 4. Architecture & Directory Structure
-Adopting a clean, professional architectural pattern (like MVC or MVVM) demonstrates that you write maintainable code.
+
 
 ```text
-📁 CLDA
-├── 📁 .venv/               # Python virtual environment
-├── 📁 src/                 # Source code
-│   ├── 📁 core/            # Business logic / processing engines
-│   ├── 📁 ui/              # Layout and user interface definitions
-│   └── main.py            # Application entry point
-├── 📁 tests/               # Automated test scripts (★ Highly valued by interviewers)
+📁 FinanceTracker             
+├── 📁 FinanceTracker.Api                 
+│   ├── 📁 Controllers/           
+│   ├── 📁 Properties/              
+│   ├── Program.cs  
+│   └── WeatherForecast.cs            
+├── 📁 FinanceTracker.Tests/               # Automated test scripts (★ Highly valued by interviewers)
 ├── .gitignore
-├── requirements.txt
+├── FinanceTracker.slnx
 └── README.md
 ```
 
