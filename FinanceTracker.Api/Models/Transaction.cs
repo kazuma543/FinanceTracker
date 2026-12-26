@@ -1,4 +1,5 @@
 using System;
+using Microsoft.AspNetCore.Authorization.Infrastructure;
 
 namespace FinanceTracker.Api.Models;
 
@@ -12,6 +13,13 @@ public class Transaction
 
     public Transaction(decimal amount)
     {
-        
+    
+        if (amount <= 0) 
+        {
+            throw new ArgumentException ("Amount has to be more than 0", nameof(amount));
+            
+        }
+        Amount = amount;
     }
+    
 }
