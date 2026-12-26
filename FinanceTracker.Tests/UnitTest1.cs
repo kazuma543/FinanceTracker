@@ -1,9 +1,12 @@
-﻿namespace FinanceTracker.Tests;
+﻿using FinanceTracker.Api.Models;
+namespace FinanceTracker.Tests;
 
-public class UnitTest1
+public class TransactionTests
 {
     [Fact]
-    public void Test1()
+    public void CreateTransaction_WithZeroAmount_ThrowsArgumentException()
     {
+        var exception = Assert.Throws<ArgumentException>(() => new Transaction(0));
+        Assert.Equal("amount", exception.ParamName);
     }
 }
