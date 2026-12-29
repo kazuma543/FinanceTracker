@@ -8,10 +8,10 @@ public class Transaction
     public int Id {get; set;}
     public decimal Amount {get; set;}
     public TransactionType Type {get; set;}
-    public DateOnly Date {get; set;}
+    public DateOnly? Date {get; set;}
     public string? Note {get; set;}
 
-    public Transaction(decimal amount)
+    public Transaction(decimal amount, TransactionType type, DateOnly? date = null)
     {
     
         if (amount <= 0) 
@@ -20,6 +20,10 @@ public class Transaction
             
         }
         Amount = amount;
+
+        Type = type;
+
+        Date = date ?? DateOnly.FromDateTime(DateTime.Today);
     }
     
 }
